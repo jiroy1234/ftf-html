@@ -1,0 +1,171 @@
+<!--
+MIT License
+
+Copyright (c) 2026 jiroy1234
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ftf-html</title>
+  <style>
+    body {
+      font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: #0cf;
+    }
+
+    input:read-only {
+      background-color: inherit;
+    }
+
+    .container {
+      background-color: #ccf5ff;
+      margin: auto;
+      border: 2px black solid;
+      padding: 20px;
+      width: fit-content;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .field input {
+      width: 75%;
+      box-sizing: border-box;
+      padding: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="field">
+      <big>Focal to FOV</big>
+      <small>for Minecraft</small>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="input-sensor-width">Sensor Width (mm)</label>
+        <input id="input-sensor-width" value="36" type="number">
+      </div>
+
+      <div class="field">
+        <label for="input-sensor-height">Sensor Height (mm)</label>
+        <input id="input-sensor-height" value="24" type="number">
+      </div>
+
+      <div class="field">
+        <label for="input-screen-width">Screen Width</label>
+        <input id="input-screen-width" type="number">
+      </div>
+
+      <div class="field">
+        <label for="input-screen-height">Screen Height</label>
+        <input id="input-screen-height" type="number">
+      </div>
+
+      <div class="field">
+        <label for="input-focal">Focal Length (mm)</label>
+        <input id="input-focal" value="35" type="number">
+      </div>
+
+      <div class="field">
+        <label for="output-fov">Field of View (Vertical)</label>
+        <input readonly id="output-fov" type="text">
+      </div>
+    </div>
+    <p>Use <a href="https://modrinth.com/project/diCZrsch">Slyde</a> Minecraft mod to use FOV values outside limit</p>
+    <small>
+      &copy; 2026 jiroy1234. This work is licensed under the
+      <a href="https://opensource.org/license/mit" rel="license">MIT License</a>
+    </small>
+  </div>
+  <script>
+    const inputSensorWidth = document.getElementById("input-sensor-width");
+    const inputSensorHeight = document.getElementById("input-sensor-height");
+    const inputScreenWidth = document.getElementById("input-screen-width");
+    const inputScreenHeight = document.getElementById("input-screen-height");
+    const inputFocal = document.getElementById("input-focal");
+    const outputFov = document.getElementById("output-fov");
+
+    document.addEventListener("input", (event) => {
+      if (!event.target.matches("input")) return;
+
+      console.log(event.target.value);
+      calculate();
+    })
+
+    function init()
+    {
+      let width = window.screen.width;
+      let height = window.screen.height;
+
+      inputScreenWidth.value = width * window.devicePixelRatio;
+      inputScreenHeight.value = height * window.devicePixelRatio;
+    }
+
+    function calculate()
+    {
+      let focal = inputFocal.value;
+      let sensorWidth = inputSensorWidth.value;
+      let sensorHeight = inputSensorHeight.value;
+      let screenWidth = inputScreenWidth.value;
+      let screenHeight = inputScreenHeight.value;
+
+      let result;
+
+      if (
+        focal <= 0 ||
+        sensorWidth <= 0 ||
+        sensorHeight <= 0 ||
+        screenWidth <= 0 ||
+        screenHeight <= 0
+      ) {
+        outputFov.value = "Invalid Input";
+        return;
+      }
+
+      if (screenWidth / screenHeight >= sensorWidth / sensorHeight) {
+        let hFov = 2 * Math.atan(sensorWidth / (2 * focal));
+        result = 2 * Math.atan(Math.tan(hFov / 2) / screenWidth * screenHeight);
+      } else {
+        result = 2 * Math.atan(sensorHeight / (2 * focal));
+      }
+
+      outputFov.value = result * (180 / Math.PI);
+    }
+
+    init();
+    calculate();
+  </script>
+</body>
+</html>
