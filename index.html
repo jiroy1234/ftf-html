@@ -161,7 +161,7 @@ SOFTWARE.
         result = 2 * Math.atan(sensorHeight / (2 * focal));
       }
 
-      outputFov.value = result * (180 / Math.PI);
+      outputFov.value = (result * (180 / Math.PI)).toFixed(2);
     }
 
     init();
