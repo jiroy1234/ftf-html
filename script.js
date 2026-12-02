@@ -8,7 +8,6 @@ const outputFov = document.getElementById("output-fov");
 document.addEventListener("input", (event) => {
     if (!event.target.matches("input")) return;
 
-    console.log(event.target.value);
     calculate();
 })
 
