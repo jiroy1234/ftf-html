@@ -15,13 +15,13 @@ document.addEventListener("input", (event) =>
 const hasNonPositive = (...inputs) => inputs.some((n) => n <= 0);
 const isScreenWiderThanSensor = (screenSize, sensorSize) =>
 {
-    return screenSize.x / screenSize.y >= sensorSize.x / sensorSize.y;
+    return screenSize.width / screenSize.height >= sensorSize.width / sensorSize.height;
 }
-const getVerticalFov = (sensorSize, focal) => 2 * Math.atan(sensorSize.y / (2 * focal));
-const getHorizontalFov = (sensorSize, focal) => 2 * Math.atan(sensorSize.x / (2 * focal));
+const getVerticalFov = (sensorSize, focal) => 2 * Math.atan(sensorSize.height / (2 * focal));
+const getHorizontalFov = (sensorSize, focal) => 2 * Math.atan(sensorSize.width / (2 * focal));
 const convertHorizontalToVerticalFov = (hFov, screenSize) =>
 {
-    return 2 * Math.atan(Math.tan(hFov / 2) / screenSize.x * screenSize.y);
+    return 2 * Math.atan(Math.tan(hFov / 2) / screenSize.width * screenSize.height);
 }
 
 const calculateFocalToFov = (sensorSize, screenSize, focal) =>
@@ -50,12 +50,12 @@ function init()
 function calculate()
 {
     const sensorSize = {
-        x: inputSensorWidth.value,
-        y: inputSensorHeight.value
+        width: inputSensorWidth.value,
+        height: inputSensorHeight.value
     }
     const screenSize = {
-        x: inputScreenWidth.value,
-        y: inputScreenHeight.value
+        width: inputScreenWidth.value,
+        height: inputScreenHeight.value
     }
     const focal = inputFocal.value;
 
