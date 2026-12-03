@@ -26,7 +26,7 @@ const convertHorizontalToVerticalFov = (hFov, screenSize) =>
 
 const calculateFocalToFov = (sensorSize, screenSize, focal) =>
 {
-    if (hasNonPositive(sensorSize, screenSize, focal))
+    if (hasNonPositive(sensorSize.width, sensorSize.height, screenSize.width, screenSize.height, focal))
         return "Invalid Input";
 
     const fov = isScreenWiderThanSensor(screenSize, sensorSize)
