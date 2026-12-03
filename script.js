@@ -17,8 +17,7 @@ const isScreenWiderThanSensor = (screen, sensor) =>
 {
     return screen.width / screen.height >= sensor.width / sensor.height;
 }
-const getVerticalFov = (sensor, focal) => 2 * Math.atan(sensor.height / (2 * focal));
-const getHorizontalFov = (sensor, focal) => 2 * Math.atan(sensor.width / (2 * focal));
+const getFov = (sensorLength, focal) => 2 * Math.atan(sensorLength / (2 * focal));
 const convertHorizontalToVerticalFov = (hFov, screen) =>
 {
     return 2 * Math.atan(Math.tan(hFov / 2) / screen.width * screen.height);
@@ -30,8 +29,8 @@ const calculateFocalToFov = (sensor, screen, focal) =>
         return "Invalid Input";
 
     const fov = isScreenWiderThanSensor(screen, sensor)
-        ? convertHorizontalToVerticalFov(getHorizontalFov(sensor, focal), screen)
-        : getVerticalFov(sensor, focal);
+        ? convertHorizontalToVerticalFov(getFov(sensor.width, focal), screen)
+        : getFov(sensor.height, focal);
 
     return (fov * (180 / Math.PI)).toFixed(2);
 }
