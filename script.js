@@ -12,6 +12,7 @@ document.addEventListener("input", (event) =>
     calculate();
 });
 
+const radToDeg = (rad) => rad * (180 / Math.PI);
 const hasNonPositive = (...inputs) => inputs.some((n) => n <= 0);
 const isScreenWiderThanSensor = (screen, sensor) =>
 {
@@ -28,11 +29,14 @@ const calculateFocalToFov = (sensor, screen, focal) =>
     if (hasNonPositive(sensor.width, sensor.height, screen.width, screen.height, focal))
         return "Invalid Input";
 
-    const fov = isScreenWiderThanSensor(screen, sensor)
-        ? convertHorizontalToVerticalFov(getFov(sensor.width, focal), screen)
-        : getFov(sensor.height, focal);
-
-    return (fov * (180 / Math.PI)).toFixed(2);
+    if (isScreenWiderThanSensor(screen, sensor)) {
+        const hFov = getFov(sensor.width, focal);
+        const fov = convertHorizontalToVerticalFov(hFov, screen);
+        return radToDeg(fov).toFixed(2);
+    } else {
+        const fov = getFov(sensor.height, focal);
+        return radToDeg(fov).toFixed(2);
+    }
 }
 
 function init()
