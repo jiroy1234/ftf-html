@@ -5,13 +5,6 @@ const inputScreenHeight = document.getElementById("input-screen-height");
 const inputFocal = document.getElementById("input-focal");
 const outputFov = document.getElementById("output-fov");
 
-document.addEventListener("input", (event) =>
-{
-    if (!event.target.matches("input")) return;
-
-    calculate();
-});
-
 const radToDeg = (rad) => rad * (180 / Math.PI);
 const hasNonPositive = (...inputs) => inputs.some((n) => n <= 0);
 const isScreenWiderThanSensor = (screen, sensor) =>
@@ -64,5 +57,12 @@ function calculate()
 
     outputFov.value = calculateFocalToFov(sensor, screen, focal);
 }
+
+document.addEventListener("input", (event) =>
+{
+    if (!event.target.matches("input")) return;
+
+    calculate();
+});
 
 init();
